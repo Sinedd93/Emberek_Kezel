@@ -1,0 +1,129 @@
+﻿@page
+@model IndexModel
+@{
+    
+}
+
+<div class="row">
+    <div class="card glass p-4">
+        <h4 class="mb-3">Emberek Kezelése</h4>
+
+        <div class="row">
+            <div class="col-md-4">
+                <form method="post">
+                    <input type="hidden" name="Id" />
+
+                    <div class="mb-3" style="width:200px;">
+                        <label class="form-label">Név</label>
+                        <input class="form-control" type="text" name="Nev" value="@Model.Nev" />
+                    </div>
+
+                    <div class="mb-3" style="width:250px;">
+                        <label class="form-label">Születési Dátum</label>
+                        <input class="form-control" type="datetime-local" name="SzulIdo"
+                               value="@Model.SzulIdo.ToString("yyyy-MM-ddTHH:mm")" />
+                    </div>
+
+                    <div class="mb-3" style="width:250px;">
+                        <label class="form-label">Magasság</label>
+                        <input class="form-control" type="number" name="MagassagCm" value="@Model.MagassagCm" />
+                    </div>
+
+                    <div class="mb-3" style="width:200px;">
+                        <label class="form-label">Súly</label>
+                        <input class="form-control" type="number" name="SulyKg" value="@Model.SulyKg" />
+                    </div>
+
+
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary" asp-page-handler="Add">Felvétel</button>
+                        <button type="submit" class="btn btn-secondary" asp-page-handler="Update">Módosítás</button>
+                        <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Törlés</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-8">
+                <h5 class="Lista"></h5>
+
+                <table class="table table-hover table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Név</th>
+                            <th>Születési Dátum</th>
+                            <th>Súly</th>
+                            <th>Magasság</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var e in Model.EmberLista)
+                        {
+                            <tr style="cursor:pointer"
+                                data-id="@e.Id"
+                                data-nev="@e.Nev"
+                                data-szulido="@($"{e.SzulIdo:yyyy-MM-ddTHH:mm}")"
+                                data-suly="@e.SulyKg"
+                                data-magassag="@e.MagassagCm"
+                                onclick="Select(this)">
+
+                                <td>@e.Id</td>
+                                <td>@e.Nev</td>
+                                <td>@e.SzulIdo</td>
+                                <td>@e.SulyKg</td>
+                                <td>@e.MagassagCm</td>
+                        
+                            </tr>
+
+                           
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+</div>
+
+<div class="col-6">
+    <table>Emberek...</table>
+    @if (!string.IsNullOrEmpty(Model.SikeresUzenet))
+    {
+        <div class="alert alert-success mt-3">
+            @Model.SikeresUzenet
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.SikertelenUzenet))
+    {
+        <div class="alert alert-danger mt-3">
+            @Model.SikertelenUzenet
+        </div>
+    }
+</div>
+
+@section Scripts{
+    <script>
+            function Select(cell){
+
+            // ELŐZŐ KIJELÖLÉS TÖRLÉSE
+            document.querySelectorAll("tr").forEach(r => r.classList.remove("selected"));
+
+            // ÚJ KIJELÖLÉS
+            cell.classList.add("selected");
+
+            const id = cell.dataset.id;
+            const nev = cell.dataset.nev;
+            const szulIdo = cell.dataset.szulido;
+            const sulyKg = cell.dataset.suly;
+            const magassagCm = cell.dataset.magassag;
+
+            document.querySelector('input[name="Id"]').value = id;
+            document.querySelector('input[name="Nev"]').value = nev;
+            document.querySelector('input[name="SzulIdo"]').value = szulIdo;
+            document.querySelector('input[name="SulyKg"]').value = sulyKg;
+            document.querySelector('input[name="MagassagCm"]').value = magassagCm;
+        }
+
+        
+    </script>
+}
